@@ -11,7 +11,6 @@ Fog_shader-Visual_Computing_2026-II/
 │   ├── estructura.md                # Este documento
 │   ├── tecnica-shader-niebla.md     # Teoría e implementación del shader
 │   ├── referencia-configuracion.md  # Referencia de parámetros
-│   └── desarrollo.md                # Convenciones y guía de modificación
 └── src/                             # Código fuente servido al navegador
     ├── index.html                   # Punto de entrada; carga los scripts y estilos del panel
     ├── main.js                      # Ciclo de p5.js (setup/draw), cámara y animación
