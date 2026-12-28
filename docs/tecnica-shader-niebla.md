@@ -81,7 +81,7 @@ Con 41 cubos que se alejan por `Z`, los primeros cubos se ven nítidos y los lej
 |---------|------|--------|-------------|
 | `uProjectionMatrix` | `mat4` | p5.js | Matriz de proyección en perspectiva |
 | `uModelViewMatrix` | `mat4` | p5.js | Matriz modelo-vista (posición de cámara y transformaciones) |
-| `uTexture` | `sampler2D` | [main.js](../src/main.js:34) | Textura de los cubos, asignada en cada iteración del bucle |
+| `uTexture` | `sampler2D` | [main.js](../src/main.js:35) | Textura de los cubos, asignada una sola vez por fotograma (fuera del bucle, solo si `fTexture` ya cargó) |
 | `uFogColor` | `vec4` | [config.js](../src/config.js:1) | Color de la niebla |
 | `uFogNear` | `float` | [settings.fogNear](../src/config.js:3) | Distancia de inicio (slider) |
 | `uFogFar` | `float` | [settings.fogFar](../src/config.js:4) | Distancia de saturación (slider) |

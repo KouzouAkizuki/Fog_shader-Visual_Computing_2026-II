@@ -17,7 +17,7 @@ Todos los parámetros de la escena están centralizados en [config.js](../src/co
 
 | Constante | Valor | Descripción |
 |-----------|-------|-------------|
-| `NUM_CUBES` | `40` | Número de espaciados; el bucle de [draw()](../src/main.js:32) dibuja `NUM_CUBES + 1` = **41 cubos**. |
+| `CUBE_COUNT` | `41` | Número de cubos dibujados; el bucle de [draw()](../src/main.js:39) recorre `i` de `0` a `CUBE_COUNT - 1` = **41 cubos**. |
 | `CUBE_SIZE` | `100` | Tamaño de arista de cada cubo (unidad base de la escena). |
 | `X_OFF` | `110` (`1.1 * CUBE_SIZE`) | Separación horizontal entre cubos consecutivos. |
 | `Z_OFF` | `140` (`1.4 * CUBE_SIZE`) | Separación en profundidad entre cubos consecutivos. |
@@ -68,7 +68,7 @@ Definido en [ui.js](../src/ui.js) y estilizado en [index.html](../src/index.html
 |----------|-------------|
 | Niebla más densa / cercana | Bajar `settings.fogFar` o subir `settings.fogNear` |
 | Color de niebla distinto | `FOG_COLOR` (también cambia el fondo) |
-| Más / menos cubos | `NUM_CUBES` |
-| Hilera más larga en Z | `Z_OFF` y/o `NUM_CUBES` (verificar que `FAR_PLANE` sea suficiente) |
+| Más / menos cubos | `CUBE_COUNT` |
+| Hilera más larga en Z | `Z_OFF` y/o `CUBE_COUNT` (verificar que `FAR_PLANE` sea suficiente) |
 | Giro más rápido | `ROT_X_SPEED`, `ROT_Y_SPEED` |
 | Campo de visión más amplio | `FOV_DEG` |

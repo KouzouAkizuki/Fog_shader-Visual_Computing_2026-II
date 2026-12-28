@@ -14,7 +14,7 @@ Esta carpeta contiene la documentación técnica completa del proyecto **Fog Sha
 ## Resumen del proyecto
 
 - **Motor**: [p5.js](../src/libraries/p5.min.js) en modo `WEBGL` (incluido de forma local en `src/libraries/`).
-- **Escena**: `NUM_CUBES + 1` = 41 cubos texturizados que se extienden en diagonal hacia el fondo de la escena, rotando a velocidad constante.
+- **Escena**: 41 cubos texturizados (`CUBE_COUNT = 41`) que se extienden en diagonal hacia el fondo de la escena, rotando a velocidad constante.
 - **Efecto**: niebla lineal suavizada (`smoothstep`) calculada por píxel según la profundidad de cada vértice en espacio de vista.
 - **Interactividad**: panel de control con dos sliders que ajustan en tiempo real `fogNear` y `fogFar`.
 

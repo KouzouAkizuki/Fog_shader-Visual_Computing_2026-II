@@ -6,7 +6,7 @@ const settings = {
 };
 
 // ---- Cubos ---
-const NUM_CUBES = 40;
+const CUBE_COUNT = 41; // Renombrado desde NUM_CUBES=40 (etapa 1, hallazgo R-3): ahora es el conteo EXACTO de cubos dibujados.
 const CUBE_SIZE = 100;
 
 const X_OFF = 1.1 * (CUBE_SIZE);

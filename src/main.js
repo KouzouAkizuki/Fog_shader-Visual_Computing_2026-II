@@ -6,7 +6,10 @@ let modelY = 0;
 function setup() {
   createCanvas(windowWidth, windowHeight, WEBGL);
 
-  fTexture = loadImage(TEXTURE_PATH)
+  // La textura se carga de forma asíncrona.
+  loadImage(TEXTURE_PATH, function (img) {
+    fTexture = img;
+  });
 
   initFog();
   initFogUI();
@@ -16,6 +19,8 @@ function setup() {
 
 function draw() {
   background(FOG_COLOR[0] * 255, FOG_COLOR[1] * 255, FOG_COLOR[2] * 255);
+
+  if (!fTexture) return;
 
   camera(
     CAM_POS[0], CAM_POS[1], CAM_POS[2],
@@ -29,10 +34,9 @@ function draw() {
 
   applyFog();
 
-  for (let i = 0; i <= NUM_CUBES; i++) {
+  for (let i = 0; i < CUBE_COUNT; i++) {
     push();
     fogShader.setUniform('uTexture', fTexture);
-
     translate(CUBE_X_BASE + i * X_OFF, 0, -i * Z_OFF);
     rotateX(modelX + i * CUBE_PHASE);
     rotateY(modelY + i * CUBE_PHASE);

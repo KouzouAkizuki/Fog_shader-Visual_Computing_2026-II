@@ -1,6 +1,6 @@
 # Fog Shader — Visual Computing 2026-II
 
-Escena WebGL interactiva construida con [p5.js](src/libraries/p5.min.js) que implementa un **shader de niebla basado en profundidad** sobre una hilera de 41 cubos texturizados en rotación.
+Escena WebGL interactiva construida con [p5.js](src/libraries/p5.min.js) que implementa un **shader de niebla basado en profundidad** sobre una hilera de 41 cubos texturizados en rotación (`CUBE_COUNT = 41`).
 
 ![stack](https://img.shields.io/badge/p5.js-WEBGL-2d7d9a) ![license](https://img.shields.io/badge/license-AGPL--3.0-blue)
 
@@ -90,7 +90,7 @@ Todos los valores ajustables viven en [config.js](src/config.js):
 | `FOG_COLOR` | `[0.8, 0.9, 1.0, 1.0]` | Color de la niebla y del fondo |
 | `settings.fogNear` | `10` | Inicio de la niebla (slider) |
 | `settings.fogFar` | `500` | Saturación total de la niebla (slider) |
-| `NUM_CUBES` | `40` | Cubos dibujados: `NUM_CUBES + 1` |
+| `CUBE_COUNT` | `41` | Cubos dibujados (conteo exacto) |
 | `CUBE_SIZE` | `100` | Unidad base de la escena |
 | `ROT_X_SPEED` / `ROT_Y_SPEED` | `-0.4` / `-0.7` | Velocidades de rotación (rad/s) |
 | `FOV_DEG` | `60` | Campo de visión vertical |
