@@ -1,0 +1,31 @@
+p5.js is distributed under the GNU LGPL LGPL-2.1 license.
+
+Copyright (c) 2014-2024 p5.js contributors.
+
+This program (p5.js v1.10.0) is free software: you can redistribute it and/or
+modify it under the terms of the GNU Lesser General Public License as
+published by the Free Software Foundation, either version 2.1 of the License,
+or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU Lesser
+General Public License for more details.
+
+You should have received a copy of the GNU Lesser General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+---
+
+The full text of the GNU Lesser General Public License v2.1 is available at:
+https://www.gnu.org/licenses/old-licenses/lgpl-2.1.txt
+
+---
+
+Source code for p5.js v1.10.0 is available at:
+https://github.com/processing/p5.js/releases/tag/v1.10.0
+
+This vendorized copy (src/libraries/p5.min.js) is the minified distribution
+of p5.js v1.10.0 (July 31, 2024), included locally so the project runs without
+a CDN dependency. The unminified source and build scripts are available at the
+URL above.

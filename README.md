@@ -2,7 +2,11 @@
 
 Escena WebGL interactiva construida con [p5.js](src/libraries/p5.min.js) que implementa un **shader de niebla basado en profundidad** sobre una hilera de 41 cubos texturizados en rotación (`CUBE_COUNT = 41`).
 
-![stack](https://img.shields.io/badge/p5.js-WEBGL-2d7d9a) ![license](https://img.shields.io/badge/license-AGPL--3.0-blue)
+![stack](https://img.shields.io/badge/p5.js-WEBGL-2d7d9a)
+![license](https://img.shields.io/badge/license-AGPL--3.0-blue)
+![CI](https://img.shields.io/badge/CI-pendiente-gray?logo=githubactions)
+![Pages](https://img.shields.io/badge/Pages-activo-brightgreen?logo=github)
+![p5.js](https://img.shields.io/badge/p5.js-v1.10.0-2d7d9a)
 
 | |
 |---|
@@ -97,14 +101,29 @@ Todos los valores ajustables viven en [config.js](src/config.js):
 
 La referencia completa (cámara, espaciado de cubos, límites de sliders, guía de ajuste) está en [docs/referencia-configuracion.md](docs/referencia-configuracion.md).
 
-## Documentación
+## Pruebas
 
-La documentación técnica completa está en [`docs/`](docs/README.md):
+> **Nota:** los comandos de prueba están disponibles tras la Etapa 5 (pruebas
+> unitarias) y la Etapa 6 (pruebas E2E). Hasta entonces, `npm test` y
+> `npm run test:e2e` pueden no existir.
 
-- [Instalación y resolución de problemas](docs/instalacion.md)
-- [Estructura del proyecto y flujo de datos](docs/estructura.md)
-- [Técnica del shader de niebla (GLSL)](docs/tecnica-shader-niebla.md)
-- [Referencia de configuración](docs/referencia-configuracion.md)
+```bash
+npm test          # pruebas unitarias (Vitest)
+npm run test:e2e  # pruebas E2E en Chromium (Playwright)
+```
+
+## Licencias de dependencias
+
+Este proyecto distribuye **p5.js v1.10.0** de forma vendorizada en
+[`src/libraries/p5.min.js`](src/libraries/p5.min.js), bajo su licencia
+**LGPL-2.1**. El aviso completo y la referencia a la fuente están en
+[`src/libraries/LICENSE.p5.txt`](src/libraries/LICENSE.p5.txt).
+
+**Compatibilidad de licencias:** el proyecto está bajo **GNU AGPL v3** y la
+dependencia vendorizada bajo **LGPL-2.1**. La LGPL-2.1 permite el uso de la
+biblioteca dentro de una obra mayor bajo AGPL-3.0 siempre que se conserve el
+aviso de licencia y se indique que p5.js está incluido bajo LGPL-2.1 (cumplido
+mediante `LICENSE.p5.txt` y la inclusión de la fuente en el repositorio).
 
 ## Licencia
 
