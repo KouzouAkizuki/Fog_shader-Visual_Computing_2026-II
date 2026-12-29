@@ -43,12 +43,14 @@ function initFogUI() {
 
   fogNearSlider.addEventListener('input', function () {
     const v = Number(fogNearSlider.value);
+    if (Number.isNaN(v)) return;
     settings.fogNear = v;
     fogNearLabel.textContent = Math.round(v);
   });
 
   fogFarSlider.addEventListener('input', function () {
     const v = Number(fogFarSlider.value);
+    if (Number.isNaN(v)) return;
     settings.fogFar = v;
     fogFarLabel.textContent = Math.round(v);
   });

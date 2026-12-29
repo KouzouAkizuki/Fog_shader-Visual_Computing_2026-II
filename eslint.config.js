@@ -77,4 +77,18 @@ export default [
       'no-undef': 'error',
     },
   },
+
+  {
+    files: ['tests/**/*.js'],
+    languageOptions: {
+      ecmaVersion: 2021,
+      sourceType: 'module',
+      globals: {
+        window: 'readonly',
+        document: 'readonly',
+        console: 'readonly',
+        Event: 'readonly',
+      },
+    },
+  },
 ];
