@@ -16,7 +16,12 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  ci:
+    name: CI gate
+    uses: ./.github/workflows/ci.yml
+
   deploy:
+    needs: ci
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -24,6 +29,13 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Cache-busting por hash de commit
+        run: |
+          set -euo pipefail
+          HASH=$(git rev-parse --short HEAD)
+          sed -i "s/?v=[0-9]*/?v=${HASH}/g" src/index.html
+          echo "Cache-busting aplicado: ?v=${HASH}"
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
