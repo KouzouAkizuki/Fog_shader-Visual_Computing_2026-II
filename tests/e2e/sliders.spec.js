@@ -95,3 +95,71 @@ test.describe('Sliders de niebla', () => {
     expect(errors, `Errores durante el resize:\n${errors.join('\n')}`).toEqual([]);
   });
 });
+
+test.describe('Presets de niebla', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/', { waitUntil: 'load' });
+    await page.waitForFunction(() => document.querySelector('#fog-panel') !== null, undefined, {
+      timeout: 15_000,
+    });
+  });
+
+  test('el preset "Denso" aplica fogNear/fogFar y sincroniza sliders y etiquetas', async ({
+    page,
+  }) => {
+    const denso = page.locator('.fog-preset', { hasText: 'Denso' });
+    await expect(denso).toBeVisible();
+    await denso.click();
+
+    await expect
+      .poll(async () => page.evaluate(() => (window.settings ?? settings).fogNear), {
+        timeout: 5_000,
+      })
+      .toBe(0);
+    await expect
+      .poll(async () => page.evaluate(() => (window.settings ?? settings).fogFar), {
+        timeout: 5_000,
+      })
+      .toBe(150);
+    await expect(page.locator('#fog-near-val')).toHaveText('0');
+    await expect(page.locator('#fog-far-val')).toHaveText('150');
+    await expect(page.locator('#fog-near')).toHaveValue('0');
+    await expect(page.locator('#fog-far')).toHaveValue('150');
+  });
+
+  test('el preset "Limpio" actualiza settings y etiquetas desde un estado distinto', async ({
+    page,
+  }) => {
+    await page.locator('#fog-near').evaluate((el) => {
+      el.value = '250';
+      el.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    await page.locator('#fog-far').evaluate((el) => {
+      el.value = '900';
+      el.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+
+    const limpio = page.locator('.fog-preset', { hasText: 'Limpio' });
+    await limpio.click();
+
+    await expect
+      .poll(async () => page.evaluate(() => (window.settings ?? settings).fogNear), {
+        timeout: 5_000,
+      })
+      .toBe(300);
+    await expect
+      .poll(async () => page.evaluate(() => (window.settings ?? settings).fogFar), {
+        timeout: 5_000,
+      })
+      .toBe(3000);
+    await expect(page.locator('#fog-near-val')).toHaveText('300');
+    await expect(page.locator('#fog-far-val')).toHaveText('3000');
+  });
+
+  test('los 3 presets (Denso, Suave, Limpio) están presentes', async ({ page }) => {
+    await expect(page.locator('.fog-preset')).toHaveCount(3);
+    await expect(page.locator('.fog-preset', { hasText: 'Denso' })).toBeVisible();
+    await expect(page.locator('.fog-preset', { hasText: 'Suave' })).toBeVisible();
+    await expect(page.locator('.fog-preset', { hasText: 'Limpio' })).toBeVisible();
+  });
+});

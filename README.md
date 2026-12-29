@@ -2,17 +2,17 @@
 
 Escena WebGL interactiva construida con [p5.js](src/libraries/p5.min.js) que implementa un **shader de niebla basado en profundidad** sobre una hilera de 41 cubos texturizados en rotación (`CUBE_COUNT = 41`).
 
-![stack](https://img.shields.io/badge/p5.js-WEBGL-2d7d9a)
-![license](https://img.shields.io/badge/license-AGPL--3.0-blue)
-![CI](https://img.shields.io/badge/CI-pendiente-gray?logo=githubactions)
-![Pages](https://img.shields.io/badge/Pages-activo-brightgreen?logo=github)
-![p5.js](https://img.shields.io/badge/p5.js-v1.10.0-2d7d9a)
+[![CI](https://github.com/ShryhakAkizuki/Fog_shader-Visual_Computing_2026-II/actions/workflows/ci.yml/badge.svg)](https://github.com/ShryhakAkizuki/Fog_shader-Visual_Computing_2026-II/actions/workflows/ci.yml)
+[![Pages](https://img.shields.io/badge/Pages-activo-brightgreen?logo=github)](https://shryhakakizuki.github.io/Fog_shader-Visual_Computing_2026-II/)
+[![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue)](LICENSE)
+[![p5.js](https://img.shields.io/badge/p5.js-v1.10.0-2d7d9a)](src/libraries/p5.min.js)
+[![Tests](https://img.shields.io/badge/tests-29%20unit%20%2B%2010%20e2e-brightgreen)](#pruebas)
 
-|                                                  |
-| ------------------------------------------------ |
-| ![Pantalla del juego](docs/screenshots/capa.png) |
+> **Demo en vivo:** <https://shryhakakizuki.github.io/Fog_shader-Visual_Computing_2026-II/>
 
-**Jugar en línea:** [https://shryhakakizuki.github.io/Fog_shader-Visual_Computing_2026-II/](https://shryhakakizuki.github.io/Fog_shader-Visual_Computing_2026-II/)
+<p align="center">
+  <img src="docs/screenshots/capa.png" alt="Escena del shader de niebla: cubos texturizados fundiéndose en la niebla" width="720">
+</p>
 
 ## Integrantes
 
@@ -77,8 +77,8 @@ https://shryhakakizuki.github.io/Fog_shader-Visual_Computing_2026-II/
    gl_FragColor    = mix(color, uFogColor, fogAmount);
    ```
    Es decir: `0` de niebla por debajo de `fogNear`, `1` por encima de `fogFar`, y un degradado suave en medio.
-3. **Animación** ([main.js:17](src/main.js#L17)): cada fotograma se reubica la cámara, se acumulan los ángulos de rotación y se dibuja la hilera de cubos con el shader activo.
-4. **UI** ([ui.js:4](src/ui.js#L4)): el panel de `#fog-panel` crea sliders que escriben en `settings`; [`applyFog()`](src/shaders.js#L42) lee esos valores cada fotograma.
+3. **Animación** ([main.js](src/main.js)): cada fotograma se reubica la cámara, se acumulan los ángulos de rotación y se dibuja la hilera de cubos con el shader activo (con culling de los cubos totalmente envueltos por la niebla).
+4. **UI** ([ui.js](src/ui.js)): el panel de `#fog-panel` crea sliders y presets que escriben en `settings`; [`applyFog()`](src/shaders.js) lee esos valores cada fotograma.
 
 El color de fondo de la escena es idéntico a `FOG_COLOR` ([config.js:1](src/config.js#L1)), por lo que los cubos lejanos se disuelven de forma continua en el fondo.
 
@@ -95,6 +95,10 @@ Todos los valores ajustables viven en [config.js](src/config.js):
 | `CUBE_SIZE`                   | `100`                  | Unidad base de la escena               |
 | `ROT_X_SPEED` / `ROT_Y_SPEED` | `-0.4` / `-0.7`        | Velocidades de rotación (rad/s)        |
 | `FOV_DEG`                     | `60`                   | Campo de visión vertical               |
+
+Además, el panel incluye **presets de niebla** ("Denso", "Suave", "Limpio")
+que aplican combinaciones representativas de `fogNear`/`fogFar` con un clic y
+sincronizan sliders y etiquetas.
 
 La referencia completa (cámara, espaciado de cubos, límites de sliders, guía de ajuste) está en [docs/referencia-configuracion.md](docs/referencia-configuracion.md).
 

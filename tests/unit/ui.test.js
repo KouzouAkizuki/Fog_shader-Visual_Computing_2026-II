@@ -98,4 +98,46 @@ describe('ui.js — initFogUI()', () => {
     expect(Number.isNaN(config.settings.fogNear)).toBe(false);
     expect(config.settings.fogNear).toBe(10);
   });
+
+  it('crea 3 botones de preset (Denso, Suave, Limpio)', () => {
+    ui.initFogUI();
+
+    const buttons = document.querySelectorAll('#fog-panel .fog-preset');
+    expect(buttons).toHaveLength(3);
+    const labels = Array.from(buttons).map((b) => b.textContent);
+    expect(labels).toEqual(['Denso', 'Suave', 'Limpio']);
+  });
+
+  it('el preset "Denso" aplica fogNear/fogFar y sincroniza sliders y etiquetas', () => {
+    ui.initFogUI();
+
+    const denso = Array.from(document.querySelectorAll('.fog-preset')).find(
+      (b) => b.textContent === 'Denso',
+    );
+    denso.click();
+
+    expect(config.settings.fogNear).toBe(0);
+    expect(config.settings.fogFar).toBe(150);
+    expect(document.getElementById('fog-near').value).toBe('0');
+    expect(document.getElementById('fog-far').value).toBe('150');
+    expect(document.getElementById('fog-near-val').textContent).toBe('0');
+    expect(document.getElementById('fog-far-val').textContent).toBe('150');
+  });
+
+  it('el preset "Limpio" actualiza settings y etiquetas (desde un estado distinto)', () => {
+    ui.initFogUI();
+
+    config.settings.fogNear = 250;
+    config.settings.fogFar = 900;
+
+    const limpio = Array.from(document.querySelectorAll('.fog-preset')).find(
+      (b) => b.textContent === 'Limpio',
+    );
+    limpio.click();
+
+    expect(config.settings.fogNear).toBe(300);
+    expect(config.settings.fogFar).toBe(3000);
+    expect(document.getElementById('fog-near-val').textContent).toBe('300');
+    expect(document.getElementById('fog-far-val').textContent).toBe('3000');
+  });
 });
