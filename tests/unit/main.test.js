@@ -35,11 +35,12 @@ describe('main.js — setup() y draw()', () => {
     expect(window.noStroke).toHaveBeenCalledTimes(1);
   });
 
-  it('draw() llama box() exactamente CUBE_COUNT veces (41)', () => {
+  it('draw() con niebla lejana (fogFar=4000) llama box() exactamente CUBE_COUNT veces (41)', () => {
     main.setup();
     const loadImageCallback = window.loadImage.mock.calls[0][1];
     loadImageCallback({ width: 64, height: 64 });
 
+    config.settings.fogFar = 6000;
     main.draw();
 
     expect(window.box).toHaveBeenCalledTimes(config.CUBE_COUNT);
@@ -66,13 +67,65 @@ describe('main.js — setup() y draw()', () => {
     expect(main.modelY).toBeCloseTo(initialY + (config.ROT_Y_SPEED * 16.7) / 1000, 5);
   });
 
-  it('draw() sin textura no dibuja cubos (guard de fTexture)', () => {
+  it('draw() sin textura no dibuja cubos (guard de fTexture, O-3)', () => {
     main.setup();
     main.draw();
 
     expect(window.box).not.toHaveBeenCalled();
     expect(window.push).not.toHaveBeenCalled();
     expect(window.background).toHaveBeenCalled();
+    expect(main.fTexture).toBeUndefined();
+    expect(mockShader.setUniform).not.toHaveBeenCalledWith('uTexture', expect.anything());
+  });
+
+  it('O-3: callback de loadImage con img falsy no asigna textura (guard de carrera)', () => {
+    main.setup();
+    const cb = window.loadImage.mock.calls[0][1];
+    cb(null);
+
+    expect(main.fTexture).toBeUndefined();
+    main.draw();
+    expect(window.box).not.toHaveBeenCalled();
+  });
+
+  it('O-2: con fogFar=100 se dibujan menos de CUBE_COUNT cubos (0)', () => {
+    main.setup();
+    const cb = window.loadImage.mock.calls[0][1];
+    cb({});
+
+    config.settings.fogFar = 100;
+    main.draw();
+
+    expect(window.box.mock.calls.length).toBeLessThan(config.CUBE_COUNT);
+    expect(window.box).not.toHaveBeenCalled();
+  });
+
+  it('O-2: con niebla lejana (fogFar=6000) se dibujan exactamente CUBE_COUNT (41) cubos', () => {
+    main.setup();
+    const cb = window.loadImage.mock.calls[0][1];
+    cb({});
+
+    config.settings.fogFar = 6000;
+    main.draw();
+
+    expect(window.box).toHaveBeenCalledTimes(config.CUBE_COUNT);
+    expect(window.push).toHaveBeenCalledTimes(config.CUBE_COUNT);
+    expect(window.pop).toHaveBeenCalledTimes(config.CUBE_COUNT);
+  });
+
+  it('O-2: el culling se recalcula cada fotograma (reactivo al slider)', () => {
+    main.setup();
+    const cb = window.loadImage.mock.calls[0][1];
+    cb({});
+
+    config.settings.fogFar = 6000;
+    main.draw();
+    expect(window.box).toHaveBeenCalledTimes(config.CUBE_COUNT);
+
+    vi.clearAllMocks();
+    config.settings.fogFar = 100;
+    main.draw();
+    expect(window.box.mock.calls.length).toBeLessThan(config.CUBE_COUNT);
   });
 
   it('windowResized() llama resizeCanvas con las dimensiones actuales', () => {

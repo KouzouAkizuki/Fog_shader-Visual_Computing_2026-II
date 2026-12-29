@@ -3,11 +3,15 @@ let fTexture;
 let modelX = 0;
 let modelY = 0;
 
+const CUBE_BOUNDING_RADIUS = (CUBE_SIZE * Math.sqrt(3)) / 2;
+const cubeDepth = (i) => CAM_POS[2] + i * Z_OFF;
+const isCubeFullyFogged = (i, fogFar) => cubeDepth(i) - CUBE_BOUNDING_RADIUS > fogFar;
+
 function setup() {
   createCanvas(windowWidth, windowHeight, WEBGL);
 
-  // La textura se carga de forma asíncrona.
   loadImage(TEXTURE_PATH, function (img) {
+    if (!img) return;
     fTexture = img;
   });
 
@@ -41,6 +45,8 @@ function draw() {
   applyFog();
 
   for (let i = 0; i < CUBE_COUNT; i++) {
+    if (isCubeFullyFogged(i, settings.fogFar)) continue;
+
     push();
     fogShader.setUniform('uTexture', fTexture);
     translate(CUBE_X_BASE + i * X_OFF, 0, -i * Z_OFF);
