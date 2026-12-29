@@ -8,23 +8,20 @@ Escena WebGL interactiva construida con [p5.js](src/libraries/p5.min.js) que imp
 ![Pages](https://img.shields.io/badge/Pages-activo-brightgreen?logo=github)
 ![p5.js](https://img.shields.io/badge/p5.js-v1.10.0-2d7d9a)
 
-| |
-|---|
+|                                                  |
+| ------------------------------------------------ |
 | ![Pantalla del juego](docs/screenshots/capa.png) |
 
 **Jugar en línea:** [https://shryhakakizuki.github.io/Fog_shader-Visual_Computing_2026-II/](https://shryhakakizuki.github.io/Fog_shader-Visual_Computing_2026-II/)
 
-
 ## Integrantes
 
-| Integrante | GitHub |
-|---|---|
-| Oscar Leonardo Riveros Perez | [ShryhakAkizuki](https://github.com/ShryhakAkizuki) |
-| Camilo Ferney Londoño Moreno | [CamiloLM](https://github.com/CamiloLM) |
-| Omar Nicolas Guerrero Guerrero | [camisabo](https://github.com/camisabo) |
-| Oscar Ivan Ulises Gutiérrez Palacios | [10scar](https://github.com/10scar) |
-
-
+| Integrante                           | GitHub                                              |
+| ------------------------------------ | --------------------------------------------------- |
+| Oscar Leonardo Riveros Perez         | [ShryhakAkizuki](https://github.com/ShryhakAkizuki) |
+| Camilo Ferney Londoño Moreno         | [CamiloLM](https://github.com/CamiloLM)             |
+| Omar Nicolas Guerrero Guerrero       | [camisabo](https://github.com/camisabo)             |
+| Oscar Ivan Ulises Gutiérrez Palacios | [10scar](https://github.com/10scar)                 |
 
 ## Estructura del proyecto
 
@@ -61,7 +58,7 @@ python -m http.server 8080 -d src
 Luego abrir <http://localhost:8080>.
 
 > **Nota**: no abrir `src/index.html` directamente con `file://`: la textura se carga vía XHR y el navegador puede bloquearla por CORS.
-> Alternativas: `npx serve src` o la extensión *Live Server* de VS Code.
+> Alternativas: `npx serve src` o la extensión _Live Server_ de VS Code.
 
 ## Despliegue en GitHub Pages
 
@@ -89,15 +86,15 @@ El color de fondo de la escena es idéntico a `FOG_COLOR` ([config.js:1](src/con
 
 Todos los valores ajustables viven en [config.js](src/config.js):
 
-| Parámetro | Valor | Descripción |
-|-----------|-------|-------------|
-| `FOG_COLOR` | `[0.8, 0.9, 1.0, 1.0]` | Color de la niebla y del fondo |
-| `settings.fogNear` | `10` | Inicio de la niebla (slider) |
-| `settings.fogFar` | `500` | Saturación total de la niebla (slider) |
-| `CUBE_COUNT` | `41` | Cubos dibujados (conteo exacto) |
-| `CUBE_SIZE` | `100` | Unidad base de la escena |
-| `ROT_X_SPEED` / `ROT_Y_SPEED` | `-0.4` / `-0.7` | Velocidades de rotación (rad/s) |
-| `FOV_DEG` | `60` | Campo de visión vertical |
+| Parámetro                     | Valor                  | Descripción                            |
+| ----------------------------- | ---------------------- | -------------------------------------- |
+| `FOG_COLOR`                   | `[0.8, 0.9, 1.0, 1.0]` | Color de la niebla y del fondo         |
+| `settings.fogNear`            | `10`                   | Inicio de la niebla (slider)           |
+| `settings.fogFar`             | `500`                  | Saturación total de la niebla (slider) |
+| `CUBE_COUNT`                  | `41`                   | Cubos dibujados (conteo exacto)        |
+| `CUBE_SIZE`                   | `100`                  | Unidad base de la escena               |
+| `ROT_X_SPEED` / `ROT_Y_SPEED` | `-0.4` / `-0.7`        | Velocidades de rotación (rad/s)        |
+| `FOV_DEG`                     | `60`                   | Campo de visión vertical               |
 
 La referencia completa (cámara, espaciado de cubos, límites de sliders, guía de ajuste) está en [docs/referencia-configuracion.md](docs/referencia-configuracion.md).
 

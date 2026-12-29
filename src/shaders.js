@@ -40,7 +40,7 @@ function initFog() {
   if (!fogShader) {
     console.error(
       '[fog] No se pudo compilar el shader de niebla. ' +
-      'Verifica que el navegador soporte WebGL.'
+        'Verifica que el navegador soporte WebGL.',
     );
     showWebGLError();
   }
@@ -50,8 +50,7 @@ function showWebGLError() {
   if (document.getElementById('webgl-error')) return;
   const el = document.createElement('div');
   el.id = 'webgl-error';
-  el.textContent =
-    'Error: no se pudo inicializar el shader de niebla (WebGL no disponible).';
+  el.textContent = 'Error: no se pudo inicializar el shader de niebla (WebGL no disponible).';
   el.style.position = 'fixed';
   el.style.top = '16px';
   el.style.left = '50%';

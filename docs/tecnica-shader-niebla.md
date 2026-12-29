@@ -67,38 +67,38 @@ Usar `smoothstep` en lugar de una interpolación lineal (`mix(0,1,(d−near)/(fa
 
 ### Valores por defecto
 
-| Parámetro | Valor | Efecto |
-|-----------|-------|--------|
-| `fogNear` | `10` | La niebla apenas empieza a actuar cerca de la cámara |
-| `fogFar` | `500` | A partir de esta distancia el objeto está completamente envuelto |
-| `FOG_COLOR` | `[0.8, 0.9, 1.0, 1.0]` | Niebla azulada clara (RGBA normalizado 0–1) |
+| Parámetro   | Valor                  | Efecto                                                           |
+| ----------- | ---------------------- | ---------------------------------------------------------------- |
+| `fogNear`   | `10`                   | La niebla apenas empieza a actuar cerca de la cámara             |
+| `fogFar`    | `500`                  | A partir de esta distancia el objeto está completamente envuelto |
+| `FOG_COLOR` | `[0.8, 0.9, 1.0, 1.0]` | Niebla azulada clara (RGBA normalizado 0–1)                      |
 
 Con 41 cubos que se alejan por `Z`, los primeros cubos se ven nítidos y los lejanos se disuelven en el color de fondo (que es el mismo `FOG_COLOR` aplicado en [background()](../src/main.js:18)), logrando una integración perfecta entre escena y niebla.
 
 ## Uniforms del shader
 
-| Uniform | Tipo | Origen | Descripción |
-|---------|------|--------|-------------|
-| `uProjectionMatrix` | `mat4` | p5.js | Matriz de proyección en perspectiva |
-| `uModelViewMatrix` | `mat4` | p5.js | Matriz modelo-vista (posición de cámara y transformaciones) |
-| `uTexture` | `sampler2D` | [main.js](../src/main.js:35) | Textura de los cubos, asignada una sola vez por fotograma (fuera del bucle, solo si `fTexture` ya cargó) |
-| `uFogColor` | `vec4` | [config.js](../src/config.js:1) | Color de la niebla |
-| `uFogNear` | `float` | [settings.fogNear](../src/config.js:3) | Distancia de inicio (slider) |
-| `uFogFar` | `float` | [settings.fogFar](../src/config.js:4) | Distancia de saturación (slider) |
+| Uniform             | Tipo        | Origen                                 | Descripción                                                                                              |
+| ------------------- | ----------- | -------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `uProjectionMatrix` | `mat4`      | p5.js                                  | Matriz de proyección en perspectiva                                                                      |
+| `uModelViewMatrix`  | `mat4`      | p5.js                                  | Matriz modelo-vista (posición de cámara y transformaciones)                                              |
+| `uTexture`          | `sampler2D` | [main.js](../src/main.js:35)           | Textura de los cubos, asignada una sola vez por fotograma (fuera del bucle, solo si `fTexture` ya cargó) |
+| `uFogColor`         | `vec4`      | [config.js](../src/config.js:1)        | Color de la niebla                                                                                       |
+| `uFogNear`          | `float`     | [settings.fogNear](../src/config.js:3) | Distancia de inicio (slider)                                                                             |
+| `uFogFar`           | `float`     | [settings.fogFar](../src/config.js:4)  | Distancia de saturación (slider)                                                                         |
 
 ## Integración con p5.js
 
 ```js
 function initFog() {
-  fogShader = createShader(fogVert, fogFrag);   // compila el par vert/frag
+  fogShader = createShader(fogVert, fogFrag); // compila el par vert/frag
 }
 
 function applyFog() {
   if (!fogShader) return;
-  shader(fogShader);                             // activa el shader en el pipeline
+  shader(fogShader); // activa el shader en el pipeline
   fogShader.setUniform('uFogColor', FOG_COLOR);
   fogShader.setUniform('uFogNear', settings.fogNear);
-  fogShader.setUniform('uFogFar',  settings.fogFar);
+  fogShader.setUniform('uFogFar', settings.fogFar);
 }
 ```
 

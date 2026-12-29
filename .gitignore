@@ -1,2 +1,11 @@
 .env
 .env/*
+
+# Dependencias de desarrollo (Etapa 3)
+node_modules/
+coverage/
+playwright-report/
+test-results/
+blob-report/
+.playwright/
+dist/

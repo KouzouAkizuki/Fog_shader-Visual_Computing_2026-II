@@ -4,11 +4,11 @@ Esta carpeta contiene la documentación técnica completa del proyecto **Fog Sha
 
 ## Índice
 
-| Documento | Contenido |
-|-----------|-----------|
-| [instalacion.md](instalacion.md) | Requisitos, ejecución del proyecto y resolución de problemas |
-| [estructura.md](estructura.md) | Estructura de carpetas y responsabilidad de cada archivo |
-| [tecnica-shader-niebla.md](tecnica-shader-niebla.md) | Teoría e implementación del shader de niebla (GLSL) |
+| Documento                                                  | Contenido                                                     |
+| ---------------------------------------------------------- | ------------------------------------------------------------- |
+| [instalacion.md](instalacion.md)                           | Requisitos, ejecución del proyecto y resolución de problemas  |
+| [estructura.md](estructura.md)                             | Estructura de carpetas y responsabilidad de cada archivo      |
+| [tecnica-shader-niebla.md](tecnica-shader-niebla.md)       | Teoría e implementación del shader de niebla (GLSL)           |
 | [referencia-configuracion.md](referencia-configuracion.md) | Referencia de todas las constantes y parámetros configurables |
 
 ## Resumen del proyecto

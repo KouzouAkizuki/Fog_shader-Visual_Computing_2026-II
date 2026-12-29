@@ -9,10 +9,10 @@ y este proyecto se adhiere a [Semantic Versioning](https://semver.org/lang/es/).
 
 ### Added
 
-- Herramientas de desarrollo (ESLint, Prettier, Vitest, Playwright) — *Etapa 3*.
-- CI/CD multiplataforma con gate antes del deploy — *Etapa 4*.
-- Pruebas unitarias (Vitest) y E2E (Playwright) — *Etapas 5 y 6*.
-- Optimizaciones medibles (culling y guarda de carga de textura) — *Etapa 7*.
+- Herramientas de desarrollo (ESLint, Prettier, Vitest, Playwright) — _Etapa 3_.
+- CI/CD multiplataforma con gate antes del deploy — _Etapa 4_.
+- Pruebas unitarias (Vitest) y E2E (Playwright) — _Etapas 5 y 6_.
+- Optimizaciones medibles (culling y guarda de carga de textura) — _Etapa 7_.
 
 ## [1.0.0] - 2026-12-27
 

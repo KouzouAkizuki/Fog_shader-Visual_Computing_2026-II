@@ -25,14 +25,14 @@ Fog_shader-Visual_Computing_2026-II/
 
 ## Responsabilidad de cada archivo
 
-| Archivo | Responsabilidad |
-|---------|-----------------|
-| [index.html](../src/index.html) | Define el lienzo, los estilos del panel `#fog-panel` y la carga ordenada de los scripts. |
-| [main.js](../src/main.js) | `setup()` crea el canvas WEBGL y carga la textura; `draw()` actualiza la cámara, la rotación y dibuja los cubos. |
-| [shaders.js](../src/shaders.js) | Contiene los shaders GLSL (`fogVert`, `fogFrag`) en plantilla de JavaScript, y las funciones [`initFog()`](../src/shaders.js:38) / [`applyFog()`](../src/shaders.js:42). |
-| [config.js](../src/config.js) | Fuente única de verdad para todos los parámetros de la escena (constantes y `settings`). |
-| [ui.js](../src/ui.js) | Crea dinámicamente el panel de niebla y conecta los sliders con `settings`. |
-| [libraries/p5.min.js](../src/libraries/p5.min.js) | Librería p5.js vendida localmente; no se carga desde CDN. |
+| Archivo                                           | Responsabilidad                                                                                                                                                          |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [index.html](../src/index.html)                   | Define el lienzo, los estilos del panel `#fog-panel` y la carga ordenada de los scripts.                                                                                 |
+| [main.js](../src/main.js)                         | `setup()` crea el canvas WEBGL y carga la textura; `draw()` actualiza la cámara, la rotación y dibuja los cubos.                                                         |
+| [shaders.js](../src/shaders.js)                   | Contiene los shaders GLSL (`fogVert`, `fogFrag`) en plantilla de JavaScript, y las funciones [`initFog()`](../src/shaders.js:38) / [`applyFog()`](../src/shaders.js:42). |
+| [config.js](../src/config.js)                     | Fuente única de verdad para todos los parámetros de la escena (constantes y `settings`).                                                                                 |
+| [ui.js](../src/ui.js)                             | Crea dinámicamente el panel de niebla y conecta los sliders con `settings`.                                                                                              |
+| [libraries/p5.min.js](../src/libraries/p5.min.js) | Librería p5.js vendida localmente; no se carga desde CDN.                                                                                                                |
 
 ## Orden de carga
 

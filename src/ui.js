@@ -7,14 +7,32 @@ function initFogUI() {
   panel.innerHTML =
     '<div class="fog-panel-title">NIEBLA</div>' +
     '<label>fogNear' +
-      '<input type="range" id="fog-near" min="' + FOG_MIN + '" max="' + FOG_MAX +
-      '" step="' + FOG_STEP + '" value="' + settings.fogNear + '">' +
-      '<span class="fog-val" id="fog-near-val">' + Math.round(settings.fogNear) + '</span>' +
+    '<input type="range" id="fog-near" min="' +
+    FOG_MIN +
+    '" max="' +
+    FOG_MAX +
+    '" step="' +
+    FOG_STEP +
+    '" value="' +
+    settings.fogNear +
+    '">' +
+    '<span class="fog-val" id="fog-near-val">' +
+    Math.round(settings.fogNear) +
+    '</span>' +
     '</label>' +
     '<label>fogFar' +
-      '<input type="range" id="fog-far" min="' + FOG_MIN + '" max="' + FOG_MAX +
-      '" step="' + FOG_STEP + '" value="' + settings.fogFar + '">' +
-      '<span class="fog-val" id="fog-far-val">' + Math.round(settings.fogFar) + '</span>' +
+    '<input type="range" id="fog-far" min="' +
+    FOG_MIN +
+    '" max="' +
+    FOG_MAX +
+    '" step="' +
+    FOG_STEP +
+    '" value="' +
+    settings.fogFar +
+    '">' +
+    '<span class="fog-val" id="fog-far-val">' +
+    Math.round(settings.fogFar) +
+    '</span>' +
     '</label>';
   document.body.appendChild(panel);
 
