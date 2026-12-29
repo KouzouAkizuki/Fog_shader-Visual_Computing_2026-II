@@ -100,14 +100,14 @@ La referencia completa (cámara, espaciado de cubos, límites de sliders, guía 
 
 ## Pruebas
 
-> **Nota:** los comandos de prueba están disponibles tras la Etapa 5 (pruebas
-> unitarias) y la Etapa 6 (pruebas E2E). Hasta entonces, `npm test` y
-> `npm run test:e2e` pueden no existir.
-
 ```bash
 npm test          # pruebas unitarias (Vitest)
 npm run test:e2e  # pruebas E2E en Chromium (Playwright)
 ```
+
+Las pruebas E2E usan Chromium con WebGL por software (SwiftShader), igual en
+Windows y Linux. En la primera ejecución instala el navegador con
+`npx playwright install chromium`.
 
 ## Licencias de dependencias
 
