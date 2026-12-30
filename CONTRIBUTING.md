@@ -73,5 +73,5 @@ términos. Reporta comportamiento inapropiado a los maintainers del proyecto.
 
 - Revisa las [issues](https://github.com/ShryhakAkizuki/Fog_shader-Visual_Computing_2026-II/issues)
   etiquetadas como `good first issue` o `help wanted`.
-- Lee la [documentación técnica](docs/README.md) para entender la arquitectura
+- Lee la [documentación técnica](docs/) para entender la arquitectura
   antes de modificar el shader o la escena.
