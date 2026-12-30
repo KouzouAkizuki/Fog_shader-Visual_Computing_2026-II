@@ -1,0 +1,171 @@
+# CI multiplataforma con gate
+# Jobs: lint, unit, e2e, security. Bloquean merge y deploy si fallan.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # ---------------------------------------------------------------- lint ---
+  lint:
+    name: Lint (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verificar existencia de assets con casing exacto
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Rutas declaradas en index.html (src=...) y TEXTURE_PATH de config.js
+          for p in \
+            "src/index.html" \
+            "src/main.js" \
+            "src/shaders.js" \
+            "src/config.js" \
+            "src/ui.js" \
+            "src/libraries/p5.min.js" \
+            "src/assets/f-texture.png"; do
+            if [ ! -f "$p" ]; then
+              echo "::error::Falta el archivo (casing exacto): $p"
+              exit 1
+            fi
+          done
+          echo "Assets verificados con casing exacto."
+
+      - name: Chequeo de renormalización de finales de línea
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add --renormalize .
+          if ! git diff --cached --exit-code; then
+            echo "::error::Hay deriva de finales de línea (CRLF/LF). Revisa .gitattributes."
+            exit 1
+          fi
+          echo "Finales de línea consistentes (LF)."
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Format check
+        run: npm run format:check
+
+  # ---------------------------------------------------------------- unit ---
+  unit:
+    name: Unit (${{ matrix.os }} / Node ${{ matrix.node }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        node: [20, 22]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Pruebas unitarias (tolerante mientras no existan tests)
+        if: hashFiles('tests/**/*.test.js') != ''
+        run: npm test -- --coverage
+
+      - name: Subir coverage (solo ubuntu / Node 20)
+        if: matrix.os == 'ubuntu-latest' && matrix.node == 20 && hashFiles('tests/**/*.test.js') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage
+          path: coverage/
+
+  # ------------------------------------------------------------------ e2e ---
+  e2e:
+    name: E2E (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Instalar Chromium (con dependencias de sistema en Linux)
+        run: npx playwright install --with-deps chromium
+
+      - name: Pruebas E2E (tolerante mientras no existan tests)
+        if: hashFiles('tests/e2e/**') != ''
+        run: npm run test:e2e
+
+      - name: Subir reporte de Playwright
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report-${{ matrix.os }}
+          path: playwright-report/
+          if-no-files-found: ignore
+
+  # ------------------------------------------------------------ security ---
+  security:
+    name: Security (ubuntu)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: npm audit (nivel high)
+        run: npm audit --audit-level=high
+
+      - name: Gitleaks (secret scanning)
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

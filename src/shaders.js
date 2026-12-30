@@ -37,6 +37,33 @@ let fogShader = null;
 
 function initFog() {
   fogShader = createShader(fogVert, fogFrag);
+  if (!fogShader) {
+    console.error(
+      '[fog] No se pudo compilar el shader de niebla. ' +
+        'Verifica que el navegador soporte WebGL.',
+    );
+    showWebGLError();
+  }
+}
+
+function showWebGLError() {
+  if (document.getElementById('webgl-error')) return;
+  const el = document.createElement('div');
+  el.id = 'webgl-error';
+  el.textContent = 'Error: no se pudo inicializar el shader de niebla (WebGL no disponible).';
+  el.style.position = 'fixed';
+  el.style.top = '16px';
+  el.style.left = '50%';
+  el.style.transform = 'translateX(-50%)';
+  el.style.zIndex = '9999';
+  el.style.padding = '12px 16px';
+  el.style.background = 'rgba(200, 40, 40, 0.9)';
+  el.style.color = '#fff';
+  el.style.fontFamily = 'system-ui, -apple-system, "Segoe UI", sans-serif';
+  el.style.fontSize = '13px';
+  el.style.border = '1px solid rgba(255,255,255,0.3)';
+  el.style.borderRadius = '8px';
+  document.body.appendChild(el);
 }
 
 function applyFog() {
