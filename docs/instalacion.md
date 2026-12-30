@@ -67,5 +67,5 @@ ajustes de base path.
 URL resultante:
 
 ```
-https://shryhakakizuki.github.io/Fog_shader-Visual_Computing_2026-II/
+https://kouzouakizuki.github.io/Fog_shader-Visual_Computing_2026-II/
 ```

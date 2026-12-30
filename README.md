@@ -4,10 +4,10 @@ Escena WebGL interactiva construida con [p5.js](src/libraries/p5.min.js) que
 implementa un **shader de niebla basado en profundidad** sobre una hilera de 41
 cubos texturizados en rotación.
 
-[![CI](https://github.com/ShryhakAkizuki/Fog_shader-Visual_Computing_2026-II/actions/workflows/ci.yml/badge.svg)](https://github.com/ShryhakAkizuki/Fog_shader-Visual_Computing_2026-II/actions/workflows/ci.yml)
+[![CI](https://github.com/KouzouAkizuki/Fog_shader-Visual_Computing_2026-II/actions/workflows/ci.yml/badge.svg)](https://github.com/KouzouAkizuki/Fog_shader-Visual_Computing_2026-II/actions/workflows/ci.yml)
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue)](LICENSE)
 
-> **Demo en vivo:** <https://shryhakakizuki.github.io/Fog_shader-Visual_Computing_2026-II/>
+> **Demo en vivo:** <https://kouzouakizuki.github.io/Fog_shader-Visual_Computing_2026-II/>
 
 ![Escena del shader de niebla](docs/screenshots/capa.png)
 

@@ -66,6 +66,6 @@ Estado auditado y publicado del proyecto.
 - Licencia del proyecto: GNU AGPL v3.
 - Licencia de la dependencia vendorizada: LGPL-2.1 (p5.js).
 
-[Unreleased]: https://github.com/ShryhakAkizuki/Fog_shader-Visual_Computing_2026-II/compare/v1.1.0...HEAD
-[1.1.0]: https://github.com/ShryhakAkizuki/Fog_shader-Visual_Computing_2026-II/releases/tag/v1.1.0
-[1.0.0]: https://github.com/ShryhakAkizuki/Fog_shader-Visual_Computing_2026-II/releases/tag/v1.0.0
+[Unreleased]: https://github.com/KouzouAkizuki/Fog_shader-Visual_Computing_2026-II/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/KouzouAkizuki/Fog_shader-Visual_Computing_2026-II/releases/tag/v1.1.0
+[1.0.0]: https://github.com/KouzouAkizuki/Fog_shader-Visual_Computing_2026-II/releases/tag/v1.0.0

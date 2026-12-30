@@ -15,7 +15,7 @@ proyecto y el proceso de envío de cambios.
 
 ```bash
 # 1. Clonar el repositorio
-git clone https://github.com/ShryhakAkizuki/Fog_shader-Visual_Computing_2026-II.git
+git clone https://github.com/KouzouAkizuki/Fog_shader-Visual_Computing_2026-II.git
 cd Fog_shader-Visual_Computing_2026-II
 
 # 2. Instalar dependencias de desarrollo
@@ -71,7 +71,7 @@ términos. Reporta comportamiento inapropiado a los maintainers del proyecto.
 
 ## ¿Dónde empezar?
 
-- Revisa las [issues](https://github.com/ShryhakAkizuki/Fog_shader-Visual_Computing_2026-II/issues)
+- Revisa las [issues](https://github.com/KouzouAkizuki/Fog_shader-Visual_Computing_2026-II/issues)
   etiquetadas como `good first issue` o `help wanted`.
 - Lee la [documentación técnica](docs/) para entender la arquitectura
   antes de modificar el shader o la escena.
