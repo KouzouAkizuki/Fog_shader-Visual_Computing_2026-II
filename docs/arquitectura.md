@@ -8,10 +8,10 @@ cómo fluyen los datos en cada fotograma.
 ```
 ├── README.md
 ├── LICENSE                          # GNU AGPL v3
-├── package.json                     
-├── eslint.config.js                 
-├── vitest.config.js                 
-├── playwright.config.js             
+├── package.json
+├── eslint.config.js
+├── vitest.config.js
+├── playwright.config.js
 ├── .github/
 │   ├── workflows/
 │   │   ├── ci.yml                   # CI multiplataforma
@@ -26,11 +26,11 @@ cómo fluyen los datos en cada fotograma.
 │       └── capa.png                 # Captura de la escena
 └── src/
     ├── index.html                   # Punto de entrada (estilos + carga de scripts)
-    ├── main.js                      
-    ├── shaders.js                   
-    ├── config.js                    
-    ├── ui.js                        
-    │   └── f-texture.png            
+    ├── main.js
+    ├── shaders.js
+    ├── config.js
+    ├── ui.js
+    │   └── f-texture.png
     └── libraries/
         ├── p5.min.js
         └── LICENSE.p5.txt           # Aviso de licencia LGPL-2.1

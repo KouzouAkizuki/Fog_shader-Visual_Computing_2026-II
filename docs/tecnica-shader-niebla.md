@@ -86,11 +86,11 @@ un degradado más natural.
 
 ### Valores por defecto
 
-| Parámetro   | Valor                  | Efecto                                                             |
-| ----------- | ---------------------- | ------------------------------------------------------------------ |
-| `fogNear`   | `10`                   | La niebla apenas empieza a actuar cerca de la cámara               |
-| `fogFar`    | `500`                  | A partir de esta distancia el objeto está completamente envuelto   |
-| `FOG_COLOR` | `[0.8, 0.9, 1.0, 1.0]` | Niebla azulada clara (RGBA normalizado 0–1)                        |
+| Parámetro   | Valor                  | Efecto                                                           |
+| ----------- | ---------------------- | ---------------------------------------------------------------- |
+| `fogNear`   | `10`                   | La niebla apenas empieza a actuar cerca de la cámara             |
+| `fogFar`    | `500`                  | A partir de esta distancia el objeto está completamente envuelto |
+| `FOG_COLOR` | `[0.8, 0.9, 1.0, 1.0]` | Niebla azulada clara (RGBA normalizado 0–1)                      |
 
 Con 41 cubos que se alejan por `Z`, los primeros cubos se ven nítidos y los
 lejanos se disuelven en el color de fondo — que es el mismo `FOG_COLOR`
@@ -99,14 +99,14 @@ perfecta entre escena y niebla.
 
 ## Uniforms del shader
 
-| Uniform             | Tipo        | Origen                                                        | Descripción                                                                                     |
-| ------------------- | ----------- | ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| `uProjectionMatrix` | `mat4`      | p5.js                                                         | Matriz de proyección en perspectiva                                                             |
-| `uModelViewMatrix`  | `mat4`      | p5.js                                                         | Matriz modelo-vista (posición de cámara y transformaciones)                                     |
-| `uTexture`          | `sampler2D` | [`main.js`](../src/main.js)                                  | Textura de los cubos; se asigna con `setUniform` **por cada cubo dentro del bucle** de dibujo   |
-| `uFogColor`         | `vec4`      | [`config.js`](../src/config.js)                              | Color de la niebla                                                                              |
-| `uFogNear`          | `float`     | [`settings.fogNear`](../src/config.js)                       | Distancia de inicio (slider)                                                                    |
-| `uFogFar`           | `float`     | [`settings.fogFar`](../src/config.js)                        | Distancia de saturación (slider)                                                                |
+| Uniform             | Tipo        | Origen                                 | Descripción                                                                                   |
+| ------------------- | ----------- | -------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `uProjectionMatrix` | `mat4`      | p5.js                                  | Matriz de proyección en perspectiva                                                           |
+| `uModelViewMatrix`  | `mat4`      | p5.js                                  | Matriz modelo-vista (posición de cámara y transformaciones)                                   |
+| `uTexture`          | `sampler2D` | [`main.js`](../src/main.js)            | Textura de los cubos; se asigna con `setUniform` **por cada cubo dentro del bucle** de dibujo |
+| `uFogColor`         | `vec4`      | [`config.js`](../src/config.js)        | Color de la niebla                                                                            |
+| `uFogNear`          | `float`     | [`settings.fogNear`](../src/config.js) | Distancia de inicio (slider)                                                                  |
+| `uFogFar`           | `float`     | [`settings.fogFar`](../src/config.js)  | Distancia de saturación (slider)                                                              |
 
 Sobre `uTexture`: en [`main.js`](../src/main.js), dentro del bucle que dibuja
 los cubos, se ejecuta `fogShader.setUniform('uTexture', fTexture)` para cada

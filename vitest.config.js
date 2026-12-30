@@ -43,7 +43,8 @@ const fogEsmExportsPlugin = {
 
   transform(code, id) {
     const normalizedId = id.replace(/\\/g, '/');
-    const fileName = normalizedId.split('/').pop();
+    const cleanId = normalizedId.split('?')[0];
+    const fileName = cleanId.split('/').pop();
 
     if (!MODULE_EXPORTS[fileName]) return null;
 

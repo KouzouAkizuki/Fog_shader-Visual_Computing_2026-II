@@ -43,13 +43,13 @@ Abre <http://localhost:8080>. No abras `src/index.html` directamente con
 
 La suite completa vive en [`docs/`](docs/):
 
-| Página                                                        | Contenido                                              |
-| ------------------------------------------------------------- | ------------------------------------------------------ |
-| [docs/instalacion.md](docs/instalacion.md)                     | Requisitos, ejecución y scripts de desarrollo          |
-| [docs/arquitectura.md](docs/arquitectura.md)                    | Estructura del proyecto y flujo de datos               |
-| [docs/configuracion.md](docs/configuracion.md)                 | Referencia de todos los parámetros configurables       |
-| [docs/tecnica-shader-niebla.md](docs/tecnica-shader-niebla.md) | Teoría e implementación del shader (GLSL)              |
-| [docs/pruebas.md](docs/pruebas.md)                             | Pruebas unitarias, E2E y CI                            |
+| Página                                                         | Contenido                                        |
+| -------------------------------------------------------------- | ------------------------------------------------ |
+| [docs/instalacion.md](docs/instalacion.md)                     | Requisitos, ejecución y scripts de desarrollo    |
+| [docs/arquitectura.md](docs/arquitectura.md)                   | Estructura del proyecto y flujo de datos         |
+| [docs/configuracion.md](docs/configuracion.md)                 | Referencia de todos los parámetros configurables |
+| [docs/tecnica-shader-niebla.md](docs/tecnica-shader-niebla.md) | Teoría e implementación del shader (GLSL)        |
+| [docs/pruebas.md](docs/pruebas.md)                             | Pruebas unitarias, E2E y CI                      |
 
 El código fuente está en [`src/`](src/): [`main.js`](src/main.js) (ciclo de
 fotogramas), [`shaders.js`](src/shaders.js) (GLSL), [`config.js`](src/config.js)

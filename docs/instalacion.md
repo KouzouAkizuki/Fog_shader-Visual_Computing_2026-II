@@ -2,12 +2,12 @@
 
 ## Requisitos
 
-| Requisito             | Detalle                                                                                          |
-| --------------------- | ------------------------------------------------------------------------------------------------ |
-| Navegador             | Cualquiera moderno con soporte de WebGL (Chrome, Firefox, Edge, Safari)                          |
-| Node.js ≥ 20          | Solo para tooling y pruebas (`npm ci`, `npm test`, `npm run test:e2e`)                           |
-| Servidor estático     | Node (`npm run dev`) o Python 3 (`python -m http.server`); cualquiera sirve                     |
-| Dependencias externas | Ninguna. [p5.js v1.10.0](../src/libraries/p5.min.js) está vendorizado en el repositorio          |
+| Requisito             | Detalle                                                                                 |
+| --------------------- | --------------------------------------------------------------------------------------- |
+| Navegador             | Cualquiera moderno con soporte de WebGL (Chrome, Firefox, Edge, Safari)                 |
+| Node.js ≥ 20          | Solo para tooling y pruebas (`npm ci`, `npm test`, `npm run test:e2e`)                  |
+| Servidor estático     | Node (`npm run dev`) o Python 3 (`python -m http.server`); cualquiera sirve             |
+| Dependencias externas | Ninguna. [p5.js v1.10.0](../src/libraries/p5.min.js) está vendorizado en el repositorio |
 
 No hay paso de compilación: el proyecto es JavaScript puro servido de forma
 estática.
@@ -42,15 +42,15 @@ Abre <http://localhost:8080>.
 
 Definidos en [package.json](../package.json):
 
-| Script                     | Comando                                      | Descripción                                        |
-| -------------------------- | -------------------------------------------- | -------------------------------------------------- |
-| `npm run dev`              | `http-server src -p 8080 -c-1`               | Servidor local de la escena (sin caché)            |
-| `npm run lint`             | `eslint src`                                 | Linter de ESLint sobre el código fuente            |
-| `npm run format`           | `prettier --write ...`                       | Formatea código y documentación con Prettier       |
-| `npm run format:check`     | `prettier --check ...`                       | Verifica formato sin escribir (útil en CI)         |
-| `npm test`                 | `vitest run`                                 | Pruebas unitarias (Vitest)                         |
-| `npm run test:e2e`         | `playwright test`                            | Pruebas E2E en Chromium (Playwright)               |
-| `npm run serve:e2e`        | `http-server src -p 4173 -c-1 --silent`      | Servidor usado por las pruebas E2E                 |
+| Script                 | Comando                                 | Descripción                                  |
+| ---------------------- | --------------------------------------- | -------------------------------------------- |
+| `npm run dev`          | `http-server src -p 8080 -c-1`          | Servidor local de la escena (sin caché)      |
+| `npm run lint`         | `eslint src`                            | Linter de ESLint sobre el código fuente      |
+| `npm run format`       | `prettier --write ...`                  | Formatea código y documentación con Prettier |
+| `npm run format:check` | `prettier --check ...`                  | Verifica formato sin escribir (útil en CI)   |
+| `npm test`             | `vitest run`                            | Pruebas unitarias (Vitest)                   |
+| `npm run test:e2e`     | `playwright test`                       | Pruebas E2E en Chromium (Playwright)         |
+| `npm run serve:e2e`    | `http-server src -p 4173 -c-1 --silent` | Servidor usado por las pruebas E2E           |
 
 Para más detalles sobre pruebas y CI, ver [pruebas.md](pruebas.md).
 
@@ -68,3 +68,4 @@ URL resultante:
 
 ```
 https://shryhakakizuki.github.io/Fog_shader-Visual_Computing_2026-II/
+```

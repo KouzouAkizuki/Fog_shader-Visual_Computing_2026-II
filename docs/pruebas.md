@@ -6,13 +6,13 @@ pull request.
 
 ## Resumen
 
-| Suite            | Herramienta            | Comando                  | Alcura                                    |
-| ---------------- | ---------------------- | ------------------------ | ----------------------------------------- |
-| Unitarias        | Vitest 2 + jsdom       | `npm test`               | `tests/unit/**/*.test.js`                 |
-| E2E              | Playwright (Chromium)  | `npm run test:e2e`       | `tests/e2e/**/*.spec.js`                  |
-| Lint             | ESLint 9               | `npm run lint`           | `src/`                                    |
-| Formato          | Prettier 3             | `npm run format:check`   | `src/`, `docs/`, `*.md`                   |
-| Seguridad        | npm audit + gitleaks   | (solo CI)                | Dependencias e historial de commits       |
+| Suite     | Herramienta           | Comando                | Alcura                              |
+| --------- | --------------------- | ---------------------- | ----------------------------------- |
+| Unitarias | Vitest 2 + jsdom      | `npm test`             | `tests/unit/**/*.test.js`           |
+| E2E       | Playwright (Chromium) | `npm run test:e2e`     | `tests/e2e/**/*.spec.js`            |
+| Lint      | ESLint 9              | `npm run lint`         | `src/`                              |
+| Formato   | Prettier 3            | `npm run format:check` | `src/`, `docs/`, `*.md`             |
+| Seguridad | npm audit + gitleaks  | (solo CI)              | Dependencias e historial de commits |
 
 ## Pruebas unitarias
 
@@ -62,12 +62,12 @@ Definidos en [`.github/workflows/ci.yml`](../.github/workflows/ci.yml). Se
 disparan con `push` a `main`, `pull_request` y `workflow_call`. Bloquean merge
 y deploy si fallan.
 
-| Job        | Matriz                        | Pasos clave                                                                             |
-| ---------- | ----------------------------- | ---------------------------------------------------------------------------------------- |
+| Job        | Matriz                        | Pasos clave                                                                                                    |
+| ---------- | ----------------------------- | -------------------------------------------------------------------------------------------------------------- |
 | `lint`     | ubuntu-latest, windows-latest | Verifica assets con casing exacto, renormalización de finales de línea, `npm run lint`, `npm run format:check` |
-| `unit`     | ubuntu/windows × Node 20/22   | `npm test -- --coverage`; sube el artefacto `coverage` (solo ubuntu/Node 20)            |
-| `e2e`      | ubuntu-latest, windows-latest | `npx playwright install --with-deps chromium`, `npm run test:e2e`; sube reporte HTML    |
-| `security` | ubuntu-latest                 | `npm audit --audit-level=high` y gitleaks (secret scanning)                             |
+| `unit`     | ubuntu/windows × Node 20/22   | `npm test -- --coverage`; sube el artefacto `coverage` (solo ubuntu/Node 20)                                   |
+| `e2e`      | ubuntu-latest, windows-latest | `npx playwright install --with-deps chromium`, `npm run test:e2e`; sube reporte HTML                           |
+| `security` | ubuntu-latest                 | `npm audit --audit-level=high` y gitleaks (secret scanning)                                                    |
 
 Notas:
 

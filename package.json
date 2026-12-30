@@ -7,17 +7,19 @@
     "lint": "eslint src",
     "format": "prettier --write \"src/**/*.{js,html,css}\" \"docs/**/*.md\" \"*.md\"",
     "format:check": "prettier --check \"src/**/*.{js,html,css}\" \"docs/**/*.md\" \"*.md\"",
-    "test": "vitest run",
+    "test": "node scripts/run-vitest.mjs",
+    "test:raw": "vitest run",
     "test:e2e": "playwright test",
     "serve:e2e": "http-server src -p 4173 -c-1 --silent"
   },
   "devDependencies": {
-    "eslint": "^9",
-    "prettier": "^3",
-    "vitest": "^2",
-    "@vitest/coverage-v8": "^2",
-    "jsdom": "^25",
     "@playwright/test": "^1.49",
-    "http-server": "^14"
+    "@vitest/coverage-v8": "^4.1.12",
+    "eslint": "^9",
+    "http-server": "^14",
+    "jsdom": "^29.1.1",
+    "prettier": "^3",
+    "vite": "^6.4.6",
+    "vitest": "^4.1.12"
   }
 }
